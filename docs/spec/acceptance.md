@@ -76,3 +76,11 @@ New game -> character creation -> 新手学院 -> chapter dialogue -> Mist Monst
 - Elder interaction displays the learning goal.
 - Forest entrance interaction routes to chapter dialogue.
 - Existing MVP learning, battle, result, and save tests still pass.
+
+## V2-2 World Task Dialogue Acceptance
+
+- World scene includes a pixel NPC dialogue panel.
+- Forest entrance is locked before the player talks to the village elder.
+- Village elder interaction opens a dialogue panel and completes the local briefing state.
+- After elder briefing, forest entrance routes to chapter dialogue.
+- World objective text changes from elder briefing to forest entrance.
