@@ -1,0 +1,22 @@
+# Godot local/editor generated files
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# Local runtime and downloaded tools
+tools/godot/
+
+# Superpowers browser companion scratch files
+.superpowers/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Local save/export artifacts
+*.pck
+*.exe
+*.zip

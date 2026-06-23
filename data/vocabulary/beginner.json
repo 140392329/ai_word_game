@@ -1,0 +1,62 @@
+{
+  "route_id": "beginner",
+  "route_name": "新手学院",
+  "exam_type": "高中核心词",
+  "words": [
+    {
+      "id": "beginner_memory_001",
+      "spelling": "memory",
+      "phonetic": "/ˈmeməri/",
+      "meaning_zh": "记忆；回忆",
+      "example_en": "The old book brought back a warm memory.",
+      "example_zh": "那本旧书唤起了一段温暖的回忆。",
+      "audio": "res://assets/audio/words/memory.ogg",
+      "theme": "memory",
+      "difficulty": 1
+    },
+    {
+      "id": "beginner_memory_002",
+      "spelling": "remember",
+      "phonetic": "/rɪˈmembər/",
+      "meaning_zh": "记得；想起",
+      "example_en": "Please remember the word before the battle begins.",
+      "example_zh": "请在战斗开始前记住这个单词。",
+      "audio": "res://assets/audio/words/remember.ogg",
+      "theme": "memory",
+      "difficulty": 1
+    },
+    {
+      "id": "beginner_memory_003",
+      "spelling": "forget",
+      "phonetic": "/fərˈɡet/",
+      "meaning_zh": "忘记",
+      "example_en": "Do not forget the village elder's request.",
+      "example_zh": "不要忘记村长的请求。",
+      "audio": "res://assets/audio/words/forget.ogg",
+      "theme": "memory",
+      "difficulty": 1
+    },
+    {
+      "id": "beginner_memory_004",
+      "spelling": "recall",
+      "phonetic": "/rɪˈkɔːl/",
+      "meaning_zh": "回想起；召回",
+      "example_en": "The keeper tried to recall the lost words.",
+      "example_zh": "守护者试着回想起失落的词语。",
+      "audio": "res://assets/audio/words/recall.ogg",
+      "theme": "memory",
+      "difficulty": 2
+    },
+    {
+      "id": "beginner_memory_005",
+      "spelling": "knowledge",
+      "phonetic": "/ˈnɑːlɪdʒ/",
+      "meaning_zh": "知识",
+      "example_en": "Knowledge gives power to every Word Keeper.",
+      "example_zh": "知识给予每一位词语守护者力量。",
+      "audio": "res://assets/audio/words/knowledge.ogg",
+      "theme": "memory",
+      "difficulty": 2
+    }
+  ]
+}

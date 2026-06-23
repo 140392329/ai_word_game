@@ -1,0 +1,58 @@
+# Word Odyssey MVP Acceptance
+
+## Functional Acceptance
+
+- Player can create a character.
+- Player can choose `新手学院`.
+- Locked route cards are visible for CET4, CET6, 考研英语, IELTS, and TOEFL.
+- Vocabulary loads from `data/vocabulary/beginner.json`.
+- Every vocabulary word includes spelling, phonetic, Chinese meaning, English example, Chinese example, audio path, theme, and difficulty.
+- Chapter 1 quest includes a learning goal.
+- Chapter 1 boss has an explicit vocabulary theme.
+- Quest required words exist in the beginner vocabulary and match the boss theme.
+- Mist Monster battle asks vocabulary questions.
+- Correct answers damage the boss and add experience.
+- Wrong answers enter the mistake book.
+- Review dates are calculated with 1, 3, 7, 15, and 30 day stages.
+- Local save writes to `user://save_game.json`.
+- Continue game reads the saved player state.
+- MVP scenes load: main menu, route selection, dialogue, battle, result, and home.
+
+## Verification Evidence
+
+Automated verification command:
+
+```powershell
+& '.\tools\godot\Godot_v4.7-stable_win64_console.exe' --headless --path . --script tests/test_runner.gd
+```
+
+Expected output:
+
+```text
+ALL TESTS PASSED
+```
+
+Headless project open check:
+
+```powershell
+& '.\tools\godot\Godot_v4.7-stable_win64_console.exe' --headless --path . --quit-after 2
+```
+
+Expected result:
+
+```text
+Exit code 0 with no fatal scene or script errors.
+```
+
+Manual demo path:
+
+```text
+New game -> character creation -> 新手学院 -> chapter dialogue -> Mist Monster battle -> result -> save -> home
+```
+
+## Current Limitations
+
+- The MVP includes a small sample vocabulary set, not a full exam vocabulary.
+- Audio file paths are present in vocabulary data, but actual pronunciation files are placeholders for a later asset pass.
+- Free-roaming map movement, AI NPC dialogue, exam simulations, and rankings are outside this MVP.
+- This workspace is not a git repository, so commits were not created.

@@ -1,0 +1,20 @@
+{
+  "chapter_id": "chapter1",
+  "title": "失落的新手村",
+  "quest_id": "chapter1_main_001",
+  "dialogue": [
+    {
+      "speaker": "村长",
+      "text": "年轻的词语守护者，村子的记忆正在被迷雾吞噬。"
+    },
+    {
+      "speaker": "村长",
+      "text": "请找回 memory、remember、forget、recall 和 knowledge 这些词语碎片。"
+    },
+    {
+      "speaker": "系统",
+      "text": "学习目标：掌握记忆主题词，并用它们击败 Mist Monster。"
+    }
+  ],
+  "next_scene": "res://scenes/battle/Battle.tscn"
+}

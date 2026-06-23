@@ -1,0 +1,16 @@
+{
+  "id": "chapter1_main_001",
+  "title": "找回村长的记忆",
+  "chapter": 1,
+  "learning_goal": "掌握 memory/remember/forget/recall/knowledge 等记忆主题词",
+  "required_word_ids": [
+    "beginner_memory_001",
+    "beginner_memory_002",
+    "beginner_memory_003",
+    "beginner_memory_004",
+    "beginner_memory_005"
+  ],
+  "battle_id": "battle_mist_monster",
+  "boss_name": "Mist Monster",
+  "boss_theme": "memory"
+}
