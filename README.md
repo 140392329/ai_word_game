@@ -58,3 +58,9 @@ V6 收集与排行榜
 
 - `docs/superpowers/specs/2026-06-21-word-odyssey-mvp-design.md`
 - `docs/superpowers/specs/2026-06-23-word-odyssey-long-term-roadmap-design.md`
+
+## Visual Direction
+
+V1 visual direction is original pastoral pixel RPG with block-like terrain depth.
+
+The project does not use commercial game assets. Pixel backgrounds and placeholder sprites are drawn in Godot with original shapes and palettes so they can later be replaced with hand-made Aseprite/LibreSprite assets.

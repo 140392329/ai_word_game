@@ -50,9 +50,19 @@ Manual demo path:
 New game -> character creation -> 新手学院 -> chapter dialogue -> Mist Monster battle -> result -> save -> home
 ```
 
+## V1 Pixel Visual Acceptance
+
+- Main menu includes a pixel village background.
+- Route select includes pixel route signage and locked route previews.
+- Dialogue scene includes village background and elder sprite placeholder.
+- Battle scene includes forest clearing background, player sprite placeholder, and Mist Monster sprite placeholder.
+- Result and home screens use pixel UI panels.
+- All MVP scenes include `PixelBackground` and `ContentPanel`.
+- Automated tests pass after the visual remake.
+
 ## Current Limitations
 
 - The MVP includes a small sample vocabulary set, not a full exam vocabulary.
 - Audio file paths are present in vocabulary data, but actual pronunciation files are placeholders for a later asset pass.
 - Free-roaming map movement, AI NPC dialogue, exam simulations, and rankings are outside this MVP.
-- This workspace is not a git repository, so commits were not created.
+- Visual assets in V1 are draw-based placeholders and should be replaced with hand-made pixel art in later asset passes.

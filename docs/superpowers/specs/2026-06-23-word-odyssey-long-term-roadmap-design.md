@@ -429,9 +429,19 @@ Visual versions should also add:
 - screenshot or manual visual verification notes
 - UI text overflow checks where feasible
 
+## V1 Implementation Notes
+
+V1 now uses reusable draw-based pixel components:
+
+- `PixelBackground` for original pixel village, route field, dialogue, battle, result, and home backdrops.
+- `PixelPanel` for crisp parchment-style UI containers.
+- `PixelSprite` for placeholder player, elder, Mist Monster, and word spirit sprites.
+
+The placeholder art is intentionally original and lightweight. Later versions can replace these draw-based components with imported Aseprite/LibreSprite assets without changing the learning, battle, save, or quest systems.
+
 ## Current Constraints
 
-The workspace is not a git repository, so design documents and implementation changes cannot be committed until git is initialized.
+The workspace is a git repository with GitHub remote configured. V1 work should stay on a feature branch until reviewed or merged.
 
 Godot 4.7 stable is installed locally under:
 
