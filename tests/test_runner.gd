@@ -469,7 +469,7 @@ func _test_mvp_scenes_include_pixel_backgrounds() -> void:
 		var content_panel := instance.find_child("ContentPanel", true, false)
 		_assert_true(pixel_background != null, "scene should include PixelBackground: %s" % scene_path)
 		_assert_true(content_panel != null, "scene should include ContentPanel: %s" % scene_path)
-		instance.queue_free()
+		instance.free()
 
 func _test_world_scene_exists_and_loads() -> void:
 	var scene_path := "res://scenes/world/World.tscn"
@@ -488,7 +488,7 @@ func _test_world_scene_exists_and_loads() -> void:
 		]
 		for node_name in required_nodes:
 			_assert_true(instance.find_child(node_name, true, false) != null, "world scene should include %s" % node_name)
-		instance.queue_free()
+		instance.free()
 
 func _test_world_interaction_logic() -> void:
 	var world_script := ResourceLoader.load("res://scenes/world/World.gd")
@@ -499,6 +499,7 @@ func _test_world_interaction_logic() -> void:
 		_assert_equal(world.interaction_destination("forest"), "res://scenes/dialogue/Dialogue.tscn", "forest interaction should enter chapter dialogue")
 		_assert_equal(world.interaction_message("unknown"), "", "unknown interaction should have no message")
 		_assert_equal(world.interaction_destination("unknown"), "", "unknown interaction should have no destination")
+		world.free()
 
 func _test_world_input_actions_exist() -> void:
 	var actions := ["move_left", "move_right", "move_up", "move_down", "interact"]
