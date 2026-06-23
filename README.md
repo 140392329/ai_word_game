@@ -64,3 +64,13 @@ V6 收集与排行榜
 V1 visual direction is original pastoral pixel RPG with block-like terrain depth.
 
 The project does not use commercial game assets. Pixel backgrounds and placeholder sprites are drawn in Godot with original shapes and palettes so they can later be replaced with hand-made Aseprite/LibreSprite assets.
+
+## V2 World Slice
+
+V2 adds a beginner village exploration scene before the chapter dialogue and battle flow.
+
+Demo path:
+
+```text
+New game -> beginner route -> village world -> talk to elder -> forest entrance -> chapter dialogue -> Mist Monster battle -> result -> save -> home
+```

@@ -66,3 +66,13 @@ New game -> character creation -> 新手学院 -> chapter dialogue -> Mist Monst
 - Audio file paths are present in vocabulary data, but actual pronunciation files are placeholders for a later asset pass.
 - Free-roaming map movement, AI NPC dialogue, exam simulations, and rankings are outside this MVP.
 - Visual assets in V1 are draw-based placeholders and should be replaced with hand-made pixel art in later asset passes.
+
+## V2 World Slice Acceptance
+
+- Beginner route enters `World.tscn`.
+- World scene includes player, elder interaction area, forest entrance area, objective label, and hint label.
+- Player movement input actions exist for WASD and arrow-key style movement.
+- Interact action exists for E, Enter, and Space.
+- Elder interaction displays the learning goal.
+- Forest entrance interaction routes to chapter dialogue.
+- Existing MVP learning, battle, result, and save tests still pass.
