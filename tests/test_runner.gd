@@ -37,6 +37,8 @@ func _initialize() -> void:
 	_test_game_state_load_from_save_defaults_blank_quest()
 	_test_game_state_load_from_save_defaults_null_quest()
 	_test_mvp_scenes_exist_and_load()
+	_test_pixel_visual_components_exist_and_load()
+	_test_mvp_scenes_include_pixel_backgrounds()
 	_finish()
 
 func _test_vocabulary_loader_loads_beginner_words() -> void:
@@ -425,6 +427,46 @@ func _test_mvp_scenes_exist_and_load() -> void:
 		_assert_true(ResourceLoader.exists(scene_path), "scene should exist: %s" % scene_path)
 		var scene := ResourceLoader.load(scene_path)
 		_assert_true(scene is PackedScene, "scene should load as PackedScene: %s" % scene_path)
+
+func _test_pixel_visual_components_exist_and_load() -> void:
+	var script_paths := [
+		"res://scripts/ui/pixel_palette.gd",
+		"res://scripts/ui/pixel_background.gd",
+		"res://scripts/ui/pixel_panel.gd",
+		"res://scripts/ui/pixel_sprite.gd"
+	]
+	for script_path in script_paths:
+		_assert_true(ResourceLoader.exists(script_path), "pixel UI script should exist: %s" % script_path)
+		var script := ResourceLoader.load(script_path)
+		_assert_true(script is Script, "pixel UI script should load: %s" % script_path)
+
+	var scene_paths := [
+		"res://scenes/ui/components/PixelBackground.tscn",
+		"res://scenes/ui/components/PixelPanel.tscn",
+		"res://scenes/ui/components/PixelSprite.tscn"
+	]
+	for scene_path in scene_paths:
+		_assert_true(ResourceLoader.exists(scene_path), "pixel UI component scene should exist: %s" % scene_path)
+		var scene := ResourceLoader.load(scene_path)
+		_assert_true(scene is PackedScene, "pixel UI component scene should load: %s" % scene_path)
+
+func _test_mvp_scenes_include_pixel_backgrounds() -> void:
+	var scene_paths := [
+		"res://scenes/ui/MainMenu.tscn",
+		"res://scenes/ui/RouteSelect.tscn",
+		"res://scenes/dialogue/Dialogue.tscn",
+		"res://scenes/battle/Battle.tscn",
+		"res://scenes/ui/Result.tscn",
+		"res://scenes/ui/Home.tscn"
+	]
+	for scene_path in scene_paths:
+		var scene: PackedScene = ResourceLoader.load(scene_path)
+		var instance := scene.instantiate()
+		var pixel_background := instance.find_child("PixelBackground", true, false)
+		var content_panel := instance.find_child("ContentPanel", true, false)
+		_assert_true(pixel_background != null, "scene should include PixelBackground: %s" % scene_path)
+		_assert_true(content_panel != null, "scene should include ContentPanel: %s" % scene_path)
+		instance.queue_free()
 
 func _assert_true(value: bool, message: String) -> void:
 	if not value:
