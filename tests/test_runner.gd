@@ -46,6 +46,8 @@ func _initialize() -> void:
 	_test_home_continue_enters_world_scene()
 	_test_world_scene_includes_quest_panel()
 	_test_world_formats_quest_status()
+	_test_world_scene_includes_dialogue_panel()
+	_test_world_task_gate_outcomes()
 	_finish()
 
 func _test_vocabulary_loader_loads_beginner_words() -> void:
@@ -553,6 +555,35 @@ func _test_world_formats_quest_status() -> void:
 			_assert_true(str(summary.get("title_text", "")).contains("chapter1_main_001"), "quest title should include quest id")
 			_assert_true(str(summary.get("goal_text", "")).contains("practice memory theme words"), "quest goal should include learning goal")
 			_assert_true(str(summary.get("goal_text", "")).contains("memory"), "quest goal should include boss theme")
+		world.free()
+
+func _test_world_scene_includes_dialogue_panel() -> void:
+	var scene: PackedScene = ResourceLoader.load("res://scenes/world/World.tscn")
+	var instance: Node = scene.instantiate()
+	var required_nodes := ["DialoguePanel", "DialogueSpeakerLabel", "DialogueTextLabel", "DialogueCloseButton"]
+	for node_name in required_nodes:
+		_assert_true(instance.find_child(node_name, true, false) != null, "world scene should include %s" % node_name)
+	instance.free()
+
+func _test_world_task_gate_outcomes() -> void:
+	var world_script := ResourceLoader.load("res://scenes/world/World.gd")
+	_assert_true(world_script is Script, "world script should load for task gate")
+	if world_script is Script:
+		var world = world_script.new()
+		_assert_true(world.has_method("interaction_outcome"), "world should expose interaction outcomes")
+		_assert_true(world.has_method("objective_text"), "world should expose objective text")
+		if world.has_method("interaction_outcome"):
+			var locked: Dictionary = world.interaction_outcome("forest", false)
+			_assert_equal(locked.get("destination", ""), "", "forest should be locked before elder briefing")
+			_assert_true(str(locked.get("message", "")).contains("村长"), "locked forest message should mention elder")
+			var elder: Dictionary = world.interaction_outcome("elder", false)
+			_assert_true(bool(elder.get("complete_elder", false)), "elder outcome should complete briefing")
+			_assert_true(str(elder.get("speaker", "")).contains("村长"), "elder outcome should identify speaker")
+			var unlocked: Dictionary = world.interaction_outcome("forest", true)
+			_assert_equal(unlocked.get("destination", ""), "res://scenes/dialogue/Dialogue.tscn", "forest should unlock after elder briefing")
+		if world.has_method("objective_text"):
+			_assert_true(world.objective_text(false).contains("村长"), "initial objective should direct player to elder")
+			_assert_true(world.objective_text(true).contains("森林"), "unlocked objective should direct player to forest")
 		world.free()
 
 func _assert_true(value: bool, message: String) -> void:
