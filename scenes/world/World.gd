@@ -3,8 +3,10 @@ extends Control
 const ELDER_HINT := "村长：请找回森林入口旁散落的 word fragments。目标：复习 memory 主题词。"
 const FOREST_DESTINATION := "res://scenes/dialogue/Dialogue.tscn"
 const DEFAULT_HINT := "靠近村长或森林入口，按 E / Enter / Space 互动"
+const FOREST_LOCKED_HINT := "请先与村长交谈，了解 memory 主题词任务。"
 
 var active_interaction := ""
+var elder_briefing_complete := false
 
 @onready var hint_label: Label = %HintLabel
 @onready var quest_title_label: Label = %QuestTitleLabel
@@ -15,6 +17,7 @@ func _ready() -> void:
 		get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
 		return
 	_update_quest_panel()
+	%ObjectiveLabel.text = objective_text(elder_briefing_complete)
 	hint_label.text = DEFAULT_HINT
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -22,14 +25,42 @@ func _unhandled_input(event: InputEvent) -> void:
 		_perform_interaction()
 
 func interaction_message(interaction_id: String) -> String:
-	if interaction_id == "elder":
-		return ELDER_HINT
-	return ""
+	return interaction_outcome(interaction_id, true).get("message", "")
 
 func interaction_destination(interaction_id: String) -> String:
+	return interaction_outcome(interaction_id, true).get("destination", "")
+
+func objective_text(elder_done: bool) -> String:
+	return "目标：前往森林入口" if elder_done else "目标：先与村长交谈"
+
+func interaction_outcome(interaction_id: String, elder_done: bool) -> Dictionary:
+	if interaction_id == "elder":
+		return {
+			"speaker": "村长",
+			"message": ELDER_HINT,
+			"destination": "",
+			"complete_elder": true
+		}
+	if interaction_id == "forest" and elder_done:
+		return {
+			"speaker": "",
+			"message": "",
+			"destination": FOREST_DESTINATION,
+			"complete_elder": false
+		}
 	if interaction_id == "forest":
-		return FOREST_DESTINATION
-	return ""
+		return {
+			"speaker": "",
+			"message": FOREST_LOCKED_HINT,
+			"destination": "",
+			"complete_elder": false
+		}
+	return {
+		"speaker": "",
+		"message": "",
+		"destination": "",
+		"complete_elder": false
+	}
 
 func quest_summary_from_data(quest: Dictionary) -> Dictionary:
 	var quest_id := str(quest.get("id", "chapter1_main_001"))
@@ -41,12 +72,17 @@ func quest_summary_from_data(quest: Dictionary) -> Dictionary:
 	}
 
 func _perform_interaction() -> void:
-	var message := interaction_message(active_interaction)
+	var outcome := interaction_outcome(active_interaction, elder_briefing_complete)
+	if bool(outcome.get("complete_elder", false)):
+		elder_briefing_complete = true
+		%ObjectiveLabel.text = objective_text(elder_briefing_complete)
+
+	var message := str(outcome.get("message", ""))
 	if not message.is_empty():
 		hint_label.text = message
 		return
 
-	var destination := interaction_destination(active_interaction)
+	var destination := str(outcome.get("destination", ""))
 	if not destination.is_empty():
 		get_tree().change_scene_to_file(destination)
 
