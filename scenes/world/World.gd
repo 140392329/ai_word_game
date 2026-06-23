@@ -11,6 +11,9 @@ var elder_briefing_complete := false
 @onready var hint_label: Label = %HintLabel
 @onready var quest_title_label: Label = %QuestTitleLabel
 @onready var quest_goal_label: Label = %QuestGoalLabel
+@onready var dialogue_panel: PanelContainer = %DialoguePanel
+@onready var dialogue_speaker_label: Label = %DialogueSpeakerLabel
+@onready var dialogue_text_label: Label = %DialogueTextLabel
 
 func _ready() -> void:
 	if not get_tree().has_meta("game_state"):
@@ -19,6 +22,7 @@ func _ready() -> void:
 	_update_quest_panel()
 	%ObjectiveLabel.text = objective_text(elder_briefing_complete)
 	hint_label.text = DEFAULT_HINT
+	dialogue_panel.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
@@ -79,12 +83,21 @@ func _perform_interaction() -> void:
 
 	var message := str(outcome.get("message", ""))
 	if not message.is_empty():
-		hint_label.text = message
+		_show_dialogue(str(outcome.get("speaker", "")), message)
 		return
 
 	var destination := str(outcome.get("destination", ""))
 	if not destination.is_empty():
 		get_tree().change_scene_to_file(destination)
+
+func _show_dialogue(speaker: String, message: String) -> void:
+	dialogue_speaker_label.text = speaker if not speaker.is_empty() else "提示"
+	dialogue_text_label.text = message
+	dialogue_panel.visible = true
+
+func _on_dialogue_close_button_pressed() -> void:
+	dialogue_panel.visible = false
+	hint_label.text = DEFAULT_HINT
 
 func _update_quest_panel() -> void:
 	var game_state = get_tree().get_meta("game_state")

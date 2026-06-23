@@ -109,6 +109,42 @@ layout_mode = 2
 text = ""
 autowrap_mode = 3
 
+[node name="DialoguePanel" parent="." instance=ExtResource("5")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -238.0
+offset_right = 390.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DialogueVBox" type="VBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DialogueSpeakerLabel" type="Label" parent="DialoguePanel/DialogueVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+
+[node name="DialogueTextLabel" type="Label" parent="DialoguePanel/DialogueVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+
+[node name="DialogueCloseButton" type="Button" parent="DialoguePanel/DialogueVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "明白"
+
 [node name="HintLabel" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
@@ -129,3 +165,4 @@ horizontal_alignment = 1
 [connection signal="body_exited" from="WorldLayer/ElderArea" to="." method="_on_elder_area_body_exited"]
 [connection signal="body_entered" from="WorldLayer/ForestEntranceArea" to="." method="_on_forest_entrance_area_body_entered"]
 [connection signal="body_exited" from="WorldLayer/ForestEntranceArea" to="." method="_on_forest_entrance_area_body_exited"]
+[connection signal="pressed" from="DialoguePanel/DialogueVBox/DialogueCloseButton" to="." method="_on_dialogue_close_button_pressed"]
