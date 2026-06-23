@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://word_odyssey_pixel_panel"]
+
+[ext_resource type="Script" path="res://scripts/ui/pixel_panel.gd" id="1"]
+
+[node name="ContentPanel" type="PanelContainer"]
+layout_mode = 2
+script = ExtResource("1")
