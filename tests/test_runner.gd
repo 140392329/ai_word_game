@@ -39,6 +39,9 @@ func _initialize() -> void:
 	_test_mvp_scenes_exist_and_load()
 	_test_pixel_visual_components_exist_and_load()
 	_test_mvp_scenes_include_pixel_backgrounds()
+	_test_world_scene_exists_and_loads()
+	_test_world_interaction_logic()
+	_test_world_input_actions_exist()
 	_finish()
 
 func _test_vocabulary_loader_loads_beginner_words() -> void:
@@ -467,6 +470,40 @@ func _test_mvp_scenes_include_pixel_backgrounds() -> void:
 		_assert_true(pixel_background != null, "scene should include PixelBackground: %s" % scene_path)
 		_assert_true(content_panel != null, "scene should include ContentPanel: %s" % scene_path)
 		instance.queue_free()
+
+func _test_world_scene_exists_and_loads() -> void:
+	var scene_path := "res://scenes/world/World.tscn"
+	_assert_true(ResourceLoader.exists(scene_path), "world scene should exist")
+	var scene := ResourceLoader.load(scene_path)
+	_assert_true(scene is PackedScene, "world scene should load as PackedScene")
+	if scene is PackedScene:
+		var instance: Node = scene.instantiate()
+		var required_nodes := [
+			"PixelBackground",
+			"Player",
+			"ElderArea",
+			"ForestEntranceArea",
+			"ObjectiveLabel",
+			"HintLabel"
+		]
+		for node_name in required_nodes:
+			_assert_true(instance.find_child(node_name, true, false) != null, "world scene should include %s" % node_name)
+		instance.queue_free()
+
+func _test_world_interaction_logic() -> void:
+	var world_script := ResourceLoader.load("res://scenes/world/World.gd")
+	_assert_true(world_script is Script, "world script should load")
+	if world_script is Script:
+		var world = world_script.new()
+		_assert_equal(world.interaction_message("elder"), "村长：请找回森林入口旁散落的 word fragments。目标：复习 memory 主题词。", "elder interaction should explain learning goal")
+		_assert_equal(world.interaction_destination("forest"), "res://scenes/dialogue/Dialogue.tscn", "forest interaction should enter chapter dialogue")
+		_assert_equal(world.interaction_message("unknown"), "", "unknown interaction should have no message")
+		_assert_equal(world.interaction_destination("unknown"), "", "unknown interaction should have no destination")
+
+func _test_world_input_actions_exist() -> void:
+	var actions := ["move_left", "move_right", "move_up", "move_down", "interact"]
+	for action in actions:
+		_assert_true(InputMap.has_action(action), "input action should exist: %s" % action)
 
 func _assert_true(value: bool, message: String) -> void:
 	if not value:
