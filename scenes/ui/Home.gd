@@ -18,5 +18,8 @@ func _ready() -> void:
 		data.learning.mistake_word_ids.size()
 	]
 
+func continue_destination_scene() -> String:
+	return "res://scenes/world/World.tscn"
+
 func _on_continue_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/dialogue/Dialogue.tscn")
+	get_tree().change_scene_to_file(continue_destination_scene())

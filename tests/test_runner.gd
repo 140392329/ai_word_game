@@ -43,6 +43,9 @@ func _initialize() -> void:
 	_test_world_interaction_logic()
 	_test_world_input_actions_exist()
 	_test_route_select_enters_world_scene()
+	_test_home_continue_enters_world_scene()
+	_test_world_scene_includes_quest_panel()
+	_test_world_formats_quest_status()
 	_finish()
 
 func _test_vocabulary_loader_loads_beginner_words() -> void:
@@ -516,6 +519,41 @@ func _test_route_select_enters_world_scene() -> void:
 		if route_select.has_method("beginner_destination_scene"):
 			_assert_equal(route_select.beginner_destination_scene(), "res://scenes/world/World.tscn", "beginner route should enter world scene")
 		route_select.free()
+
+func _test_home_continue_enters_world_scene() -> void:
+	var script := ResourceLoader.load("res://scenes/ui/Home.gd")
+	_assert_true(script is Script, "home script should load")
+	if script is Script:
+		var home = script.new()
+		_assert_true(home.has_method("continue_destination_scene"), "home should expose continue destination")
+		if home.has_method("continue_destination_scene"):
+			_assert_equal(home.continue_destination_scene(), "res://scenes/world/World.tscn", "home continue should return to world scene")
+		home.free()
+
+func _test_world_scene_includes_quest_panel() -> void:
+	var scene: PackedScene = ResourceLoader.load("res://scenes/world/World.tscn")
+	var instance: Node = scene.instantiate()
+	var required_nodes := ["QuestPanel", "QuestTitleLabel", "QuestGoalLabel"]
+	for node_name in required_nodes:
+		_assert_true(instance.find_child(node_name, true, false) != null, "world scene should include %s" % node_name)
+	instance.free()
+
+func _test_world_formats_quest_status() -> void:
+	var world_script := ResourceLoader.load("res://scenes/world/World.gd")
+	_assert_true(world_script is Script, "world script should load for quest status")
+	if world_script is Script:
+		var world = world_script.new()
+		_assert_true(world.has_method("quest_summary_from_data"), "world should format quest summary")
+		if world.has_method("quest_summary_from_data"):
+			var summary: Dictionary = world.quest_summary_from_data({
+				"id": "chapter1_main_001",
+				"learning_goal": "practice memory theme words",
+				"boss_theme": "memory"
+			})
+			_assert_true(str(summary.get("title_text", "")).contains("chapter1_main_001"), "quest title should include quest id")
+			_assert_true(str(summary.get("goal_text", "")).contains("practice memory theme words"), "quest goal should include learning goal")
+			_assert_true(str(summary.get("goal_text", "")).contains("memory"), "quest goal should include boss theme")
+		world.free()
 
 func _assert_true(value: bool, message: String) -> void:
 	if not value:

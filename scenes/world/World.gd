@@ -7,11 +7,14 @@ const DEFAULT_HINT := "靠近村长或森林入口，按 E / Enter / Space 互�
 var active_interaction := ""
 
 @onready var hint_label: Label = %HintLabel
+@onready var quest_title_label: Label = %QuestTitleLabel
+@onready var quest_goal_label: Label = %QuestGoalLabel
 
 func _ready() -> void:
 	if not get_tree().has_meta("game_state"):
 		get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
 		return
+	_update_quest_panel()
 	hint_label.text = DEFAULT_HINT
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -28,6 +31,15 @@ func interaction_destination(interaction_id: String) -> String:
 		return FOREST_DESTINATION
 	return ""
 
+func quest_summary_from_data(quest: Dictionary) -> Dictionary:
+	var quest_id := str(quest.get("id", "chapter1_main_001"))
+	var learning_goal := str(quest.get("learning_goal", "memory theme words"))
+	var boss_theme := str(quest.get("boss_theme", "memory"))
+	return {
+		"title_text": "当前任务：%s" % quest_id,
+		"goal_text": "学习目标：%s | Boss theme: %s" % [learning_goal, boss_theme]
+	}
+
 func _perform_interaction() -> void:
 	var message := interaction_message(active_interaction)
 	if not message.is_empty():
@@ -37,6 +49,21 @@ func _perform_interaction() -> void:
 	var destination := interaction_destination(active_interaction)
 	if not destination.is_empty():
 		get_tree().change_scene_to_file(destination)
+
+func _update_quest_panel() -> void:
+	var game_state = get_tree().get_meta("game_state")
+	var quest_path := str(game_state.current_quest_path) if game_state != null else "res://data/quests/chapter1_main_001.json"
+	var quest := _load_json(quest_path)
+	var summary := quest_summary_from_data(quest)
+	quest_title_label.text = summary.title_text
+	quest_goal_label.text = summary.goal_text
+
+func _load_json(path: String) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {}
+	var parsed = JSON.parse_string(file.get_as_text())
+	return parsed if typeof(parsed) == TYPE_DICTIONARY else {}
 
 func _on_elder_area_body_entered(_body: Node2D) -> void:
 	active_interaction = "elder"

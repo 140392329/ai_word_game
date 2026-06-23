@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://word_odyssey_world"]
+[gd_scene load_steps=8 format=3 uid="uid://word_odyssey_world"]
 
 [ext_resource type="Script" path="res://scenes/world/World.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/PixelBackground.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/world/world_player.gd" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/PixelSprite.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/PixelPanel.tscn" id="5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(56, 64)
@@ -80,6 +81,33 @@ offset_bottom = 64.0
 grow_horizontal = 2
 text = "目标：与村长交谈，然后前往森林入口"
 horizontal_alignment = 1
+
+[node name="QuestPanel" parent="." instance=ExtResource("5")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -430.0
+offset_top = 86.0
+offset_right = -32.0
+offset_bottom = 206.0
+grow_horizontal = 0
+
+[node name="QuestVBox" type="VBoxContainer" parent="QuestPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="QuestTitleLabel" type="Label" parent="QuestPanel/QuestVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="QuestGoalLabel" type="Label" parent="QuestPanel/QuestVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+autowrap_mode = 3
 
 [node name="HintLabel" type="Label" parent="."]
 unique_name_in_owner = true
