@@ -42,6 +42,7 @@ func _initialize() -> void:
 	_test_world_scene_exists_and_loads()
 	_test_world_interaction_logic()
 	_test_world_input_actions_exist()
+	_test_route_select_enters_world_scene()
 	_finish()
 
 func _test_vocabulary_loader_loads_beginner_words() -> void:
@@ -505,6 +506,16 @@ func _test_world_input_actions_exist() -> void:
 	var actions := ["move_left", "move_right", "move_up", "move_down", "interact"]
 	for action in actions:
 		_assert_true(InputMap.has_action(action), "input action should exist: %s" % action)
+
+func _test_route_select_enters_world_scene() -> void:
+	var script := ResourceLoader.load("res://scenes/ui/RouteSelect.gd")
+	_assert_true(script is Script, "route select script should load")
+	if script is Script:
+		var route_select = script.new()
+		_assert_true(route_select.has_method("beginner_destination_scene"), "route select should expose beginner destination")
+		if route_select.has_method("beginner_destination_scene"):
+			_assert_equal(route_select.beginner_destination_scene(), "res://scenes/world/World.tscn", "beginner route should enter world scene")
+		route_select.free()
 
 func _assert_true(value: bool, message: String) -> void:
 	if not value:
